@@ -2,7 +2,7 @@
 
 > **Building a cleaner tomorrow** — A full-stack platform that connects citizens, authorized collection partners, recyclers, and participating organizations to collect e-waste responsibly and keep auditable recycling and EPR records.
 ---
-> **🌐 **Live Demo:** [Add your Vercel link here]**
+> **🌐 **Live Demo:** https://ecocycle-sage.vercel.app/**
 ---
 ## 🧠 About the Project
 
@@ -143,5 +143,5 @@ eco-cycle/
 
 ## 🔗 Project Links
 
-- 🌐 **Live Demo:** [Add your Vercel link here]
-- 💻 **GitHub Repository:** [Add your GitHub link here]
+- 🌐 **Live Demo:** https://ecocycle-sage.vercel.app/
+- 💻 **GitHub Repository:** https://github.com/Nishantmangal01/Next-JS-Project-EcoCycle
