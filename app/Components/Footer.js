@@ -1,4 +1,4 @@
-// Footer.js - short text with the current year
+
 function Footer() {
   return (
     <footer className="footer">

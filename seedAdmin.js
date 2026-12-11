@@ -1,10 +1,11 @@
-// seedAdmin.js - creates the one admin account. Run once with: npm run seed
 import 'dotenv/config'
+import dns from 'node:dns'
+dns.setServers(['8.8.8.8', '1.1.1.1'])
 import mongoose from 'mongoose'
 import bcrypt from 'bcryptjs'
 import { User } from './models.js'
 
-// You can change these through .env (ADMIN_EMAIL, ADMIN_PASSWORD) before running
+
 const adminEmail = (process.env.ADMIN_EMAIL || 'admin@ecocycle.com').toLowerCase()
 const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@123'
 

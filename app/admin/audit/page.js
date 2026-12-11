@@ -1,5 +1,5 @@
 'use client'
-// AdminAudit.js - audit log table (who did what, and when)
+
 import { useState, useEffect } from 'react'
 import api, { getErrorMessage } from '@/app/Axios.js'
 

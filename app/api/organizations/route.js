@@ -1,4 +1,4 @@
-// GET and POST /api/organizations
+
 import { Organization } from '@/models'
 import { apiHandler, sendResponse, readBody, requireLogin, requireRole } from '@/lib/helpers'
 

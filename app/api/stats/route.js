@@ -1,4 +1,4 @@
-// GET /api/stats
+
 import { User, Request, EprRecord } from '@/models'
 import { apiHandler, sendResponse, requireLogin, requireRole, REQUEST_STATUSES } from '@/lib/helpers'
 
@@ -12,7 +12,7 @@ export const GET = apiHandler(async (req) => {
   const partnerCount = await User.countDocuments({ role: 'partner' })
   const eprRecordCount = await EprRecord.countDocuments()
 
-  // requests by status (every status is listed, even when it is 0)
+
   const requestsByStatus = {}
   for (const status of REQUEST_STATUSES) {
     requestsByStatus[status] = await Request.countDocuments({ status })

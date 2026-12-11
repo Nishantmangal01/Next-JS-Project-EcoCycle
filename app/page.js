@@ -1,5 +1,5 @@
 'use client'
-// Home.js - short intro, 3 steps, and Login/Register buttons
+
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { getStoredUser } from '@/app/Axios.js'

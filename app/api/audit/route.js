@@ -1,4 +1,4 @@
-// GET /api/audit
+
 import { AuditLog } from '@/models'
 import { apiHandler, sendResponse, requireLogin, requireRole } from '@/lib/helpers'
 

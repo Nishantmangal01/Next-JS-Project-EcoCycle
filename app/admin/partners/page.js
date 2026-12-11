@@ -1,5 +1,5 @@
 'use client'
-// AdminPartners.js - list partners and approve or reject them
+
 import { useState, useEffect } from 'react'
 import api, { getErrorMessage } from '@/app/Axios.js'
 import StatusBadge from '@/app/Components/StatusBadge.js'
@@ -9,7 +9,7 @@ function AdminPartners() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Load all partners
+
   async function loadPartners() {
     try {
       const response = await api.get('/api/partners')
@@ -25,7 +25,7 @@ function AdminPartners() {
     loadPartners()
   }, [])
 
-  // Approve or reject one partner, then reload
+
   async function updatePartner(partnerId, approvalStatus) {
     setError('')
     try {

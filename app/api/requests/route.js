@@ -1,8 +1,8 @@
-// GET and POST /api/requests
+
 import { Request } from '@/models'
 import { apiHandler, sendResponse, readBody, requireLogin, requireRole, isApprovedPartner, writeAudit } from '@/lib/helpers'
 
-// List requests: citizen sees own, partner sees open or assigned, admin sees all
+
 export const GET = apiHandler(async (req) => {
   const { user, errorResponse } = await requireLogin(req)
   if (errorResponse) return errorResponse
@@ -15,7 +15,7 @@ export const GET = apiHandler(async (req) => {
     if (!isApprovedPartner(user)) {
       return sendResponse(403, `Your partner account is ${user.approvalStatus}. Only approved partners can see requests`)
     }
-    // open requests (not taken yet) or requests assigned to this partner
+
     filter = { $or: [{ partnerId: { $exists: false } }, { partnerId: null }, { partnerId: user._id }] }
   }
 
@@ -26,7 +26,7 @@ export const GET = apiHandler(async (req) => {
   return sendResponse(200, 'Requests loaded', requests)
 })
 
-// Create a request (citizen only)
+
 export const POST = apiHandler(async (req) => {
   const { user, errorResponse } = await requireLogin(req)
   if (errorResponse) return errorResponse

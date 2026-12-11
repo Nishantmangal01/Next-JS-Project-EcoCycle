@@ -10,7 +10,7 @@ function AdminRequests() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Load all requests once
+
   useEffect(() => {
     async function loadRequests() {
       try {

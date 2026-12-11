@@ -1,6 +1,5 @@
 'use client'
-// ProtectedRoute.js - redirects to /login if not logged in or the role is wrong.
-// This is only for a better user experience. The real protection is on the server.
+
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { getStoredUser } from '../Axios.js'

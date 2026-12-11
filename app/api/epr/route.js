@@ -1,4 +1,4 @@
-// GET and POST /api/epr
+
 import { User, Request, Organization, EprRecord } from '@/models'
 import { apiHandler, sendResponse, readBody, requireLogin, requireRole, isValidId, writeAudit } from '@/lib/helpers'
 
@@ -16,7 +16,7 @@ export const GET = apiHandler(async (req) => {
   return sendResponse(200, 'EPR records loaded', records)
 })
 
-// Create an EPR record. Allowed only for a Verified request.
+
 export const POST = apiHandler(async (req) => {
   const { user, errorResponse } = await requireLogin(req)
   if (errorResponse) return errorResponse
@@ -58,7 +58,7 @@ export const POST = apiHandler(async (req) => {
   const record = await EprRecord.create({
     organizationId,
     requestId,
-    weightKg: request.verifiedWeightKg, // copied from the verified request
+    weightKg: request.verifiedWeightKg, 
     recycledBy,
     notes,
     createdBy: user._id,

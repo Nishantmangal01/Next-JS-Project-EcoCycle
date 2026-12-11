@@ -1,8 +1,7 @@
-// PATCH /api/partners/:id
+
 import { User } from '@/models'
 import { apiHandler, sendResponse, readBody, requireLogin, requireRole, isValidId, writeAudit } from '@/lib/helpers'
 
-// Approve or reject a partner
 export const PATCH = apiHandler(async (req, { params }) => {
   const { id } = await params
   const { user, errorResponse } = await requireLogin(req)

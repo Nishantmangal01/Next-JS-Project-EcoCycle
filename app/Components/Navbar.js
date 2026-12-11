@@ -1,5 +1,5 @@
 'use client'
-// Navbar.js - logo, links based on the logged-in role, and Logout
+
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
@@ -7,14 +7,14 @@ import { getStoredUser } from '../Axios.js'
 
 function Navbar() {
   const router = useRouter()
-  const pathname = usePathname() // makes the navbar refresh whenever the page changes (for example after login)
+  const pathname = usePathname() 
   const [user, setUser] = useState(null)
 
   useEffect(() => {
     setUser(getStoredUser())
   }, [pathname])
 
-  // Remove the saved user and go to the home page
+
   function handleLogout() {
     localStorage.removeItem('ecoUser')
     setUser(null)

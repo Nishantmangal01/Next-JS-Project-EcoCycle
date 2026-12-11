@@ -1,17 +1,17 @@
 'use client'
-// PartnerDashboard.js - table of requests, status buttons and verified-weight input
+
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import api, { getErrorMessage } from '@/app/Axios.js'
 import ProtectedRoute from '@/app/Components/ProtectedRoute.js'
 import StatusBadge from '@/app/Components/StatusBadge.js'
 
-// The status buttons a partner can press
+
 const statusButtons = ['Scheduled', 'Picked Up', 'Delivered to Recycler', 'Rejected']
 
 function PartnerDashboard() {
   const [requests, setRequests] = useState([])
-  const [weights, setWeights] = useState({}) // weight typed for each request id
+  const [weights, setWeights] = useState({}) 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
@@ -33,7 +33,7 @@ function PartnerDashboard() {
     loadRequests()
   }, [])
 
-  // Send a PATCH to the server, then reload the list
+
   async function updateRequest(requestId, changes) {
     setMessage('')
     setError('')
@@ -46,7 +46,7 @@ function PartnerDashboard() {
     }
   }
 
-  // Save the typed weight and mark the request Verified
+
   function handleVerify(request) {
     const weight = Number(weights[request._id])
     if (!(weight > 0)) {

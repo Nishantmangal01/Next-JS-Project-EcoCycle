@@ -12,7 +12,7 @@ import {
   REQUEST_STATUSES,
 } from '@/lib/helpers'
 
-// Get one request with its status history (from the audit log)
+
 export const GET = apiHandler(async (req, { params }) => {
   const { id } = await params
   const { user, errorResponse } = await requireLogin(req)
@@ -29,7 +29,7 @@ export const GET = apiHandler(async (req, { params }) => {
     return sendResponse(404, 'Request not found')
   }
 
-  // Access rules per role
+
   if (user.role === 'citizen' && String(request.citizenId._id) !== String(user._id)) {
     return sendResponse(403, 'This is not your request')
   }
@@ -49,7 +49,7 @@ export const GET = apiHandler(async (req, { params }) => {
   return sendResponse(200, 'Request loaded', { request, history })
 })
 
-// Update status, partner and verified weight (approved partner or admin only)
+
 export const PATCH = apiHandler(async (req, { params }) => {
   const { id } = await params
   const { user, errorResponse } = await requireLogin(req)
@@ -71,17 +71,16 @@ export const PATCH = apiHandler(async (req, { params }) => {
 
   const { status, partnerId, verifiedWeightKg } = await readBody(req)
 
-  // A Verified request is final: its weight may already be copied into an EPR record
+
   if (request.status === 'Verified') {
     return sendResponse(400, 'This request is already Verified and cannot be changed')
   }
 
-  // A partner can only work on open requests or requests assigned to them
   if (user.role === 'partner' && request.partnerId && String(request.partnerId) !== String(user._id)) {
     return sendResponse(403, 'This request is assigned to another partner')
   }
 
-  // Validate the new values
+
   if (status !== undefined && !REQUEST_STATUSES.includes(status)) {
     return sendResponse(400, 'Invalid status')
   }
@@ -108,7 +107,7 @@ export const PATCH = apiHandler(async (req, { params }) => {
 
   const auditActions = []
 
-  // A partner who works on a request becomes its assigned partner
+
   if (user.role === 'partner' && !request.partnerId) {
     request.partnerId = user._id
     auditActions.push('Request taken by partner ' + user.username)

@@ -1,5 +1,5 @@
 'use client'
-// AdminEpr.js - create and list EPR records (only for Verified requests)
+
 import { useState, useEffect } from 'react'
 import api, { getErrorMessage } from '@/app/Axios.js'
 
@@ -13,7 +13,7 @@ function AdminEpr() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
 
-  // Load EPR records plus the lists needed by the form
+
   async function loadData() {
     try {
       const [eprResponse, orgResponse, requestResponse, partnerResponse] = await Promise.all([
@@ -24,9 +24,9 @@ function AdminEpr() {
       ])
       setRecords(eprResponse.data.data)
       setOrganizations(orgResponse.data.data)
-      // only Verified requests can get an EPR record
+
       setVerifiedRequests(requestResponse.data.data.filter((request) => request.status === 'Verified'))
-      // only approved recyclers can be chosen
+
       setRecyclers(
         partnerResponse.data.data.filter(
           (partner) => partner.partnerType === 'recycler' && partner.approvalStatus === 'Approved'
@@ -43,12 +43,12 @@ function AdminEpr() {
     loadData()
   }, [])
 
-  // One handler updates whichever field changed
+
   function handleChange(event) {
     setFormData({ ...formData, [event.target.name]: event.target.value })
   }
 
-  // Create the EPR record, then reload
+
   async function handleSubmit(event) {
     event.preventDefault()
     setError('')

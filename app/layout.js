@@ -1,4 +1,4 @@
-// layout.js - wraps every page: Navbar on top, Footer at the bottom (the same as EcoCycle.jsx in React)
+
 import './globals.css'
 
 import Navbar from './Components/Navbar.js'

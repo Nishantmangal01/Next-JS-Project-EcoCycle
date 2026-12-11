@@ -1,9 +1,8 @@
-// POST /api/auth/register
+
 import bcrypt from 'bcryptjs'
 import { User } from '@/models'
 import { apiHandler, sendResponse, readBody } from '@/lib/helpers'
 
-// Register a citizen or a partner (admin can never register here)
 export const POST = apiHandler(async (req) => {
   const { username, email, password, role, partnerType, organizationName, city } = await readBody(req)
 

@@ -1,5 +1,5 @@
 'use client'
-// RequestDetails.js - dynamic route /requests/:id. Shows one request and its status history.
+
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
@@ -8,14 +8,14 @@ import ProtectedRoute from '@/app/Components/ProtectedRoute.js'
 import StatusBadge from '@/app/Components/StatusBadge.js'
 
 function RequestDetails() {
-  const { id } = useParams() // the :id from the URL
+  const { id } = useParams()
   const user = getStoredUser()
   const [request, setRequest] = useState(null)
   const [history, setHistory] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Load this request whenever the id in the URL changes
+
   useEffect(() => {
     async function loadRequest() {
       try {
@@ -31,7 +31,7 @@ function RequestDetails() {
     loadRequest()
   }, [id])
 
-  // Where the Back link goes depends on the role
+
   let backLink = '/requests'
   if (user && user.role === 'partner') backLink = '/partner'
   if (user && user.role === 'admin') backLink = '/admin/requests'

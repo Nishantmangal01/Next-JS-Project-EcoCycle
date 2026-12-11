@@ -1,4 +1,4 @@
-// StatCard.js - shows a title and a number (used on the admin home page)
+
 function StatCard({ title, value }) {
   return (
     <div className="stat-card">

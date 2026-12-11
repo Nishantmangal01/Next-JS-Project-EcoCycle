@@ -1,5 +1,5 @@
 'use client'
-// Register.js - registration form for citizens and partners (admin is not selectable)
+
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -20,12 +20,12 @@ function Register() {
   const [success, setSuccess] = useState('')
   const [loading, setLoading] = useState(false)
 
-  // One handler updates whichever field changed
+ 
   function handleChange(event) {
     setFormData({ ...formData, [event.target.name]: event.target.value })
   }
 
-  // Send the registration to the server
+ 
   async function handleSubmit(event) {
     event.preventDefault()
     setError('')
@@ -73,7 +73,6 @@ function Register() {
           </select>
         </div>
 
-        {/* Extra fields only for partners */}
         {formData.role === 'partner' && (
           <>
             <div className="form-group">

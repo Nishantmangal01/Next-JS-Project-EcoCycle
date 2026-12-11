@@ -1,5 +1,5 @@
 'use client'
-// Login.js - login form. Saves id, username and role in localStorage (never the password).
+
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -12,7 +12,6 @@ function Login() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  // Send the login request and go to the page for the user's role
   async function handleSubmit(event) {
     event.preventDefault()
     setError('')

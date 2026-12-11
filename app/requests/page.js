@@ -1,5 +1,5 @@
 'use client'
-// MyRequests.js - list of the logged-in citizen's own requests
+
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import api, { getErrorMessage } from '@/app/Axios.js'
@@ -11,7 +11,7 @@ function MyRequests() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Load my requests once when the page opens
+
   useEffect(() => {
     async function loadRequests() {
       try {

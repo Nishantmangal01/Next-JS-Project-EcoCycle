@@ -1,9 +1,8 @@
-// POST /api/auth/login
+
 import bcrypt from 'bcryptjs'
 import { User } from '@/models'
 import { apiHandler, sendResponse, readBody } from '@/lib/helpers'
 
-// Login: checks the password and returns id, username and role (never the hash)
 export const POST = apiHandler(async (req) => {
   const { email, password } = await readBody(req)
   if (!email || !password) {

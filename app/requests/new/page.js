@@ -1,5 +1,5 @@
 'use client'
-// NewRequest.js - form to request an e-waste pickup
+
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import api, { getErrorMessage } from '@/app/Axios.js'
@@ -19,12 +19,12 @@ function NewRequest() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  // One handler updates whichever field changed
+ 
   function handleChange(event) {
     setFormData({ ...formData, [event.target.name]: event.target.value })
   }
 
-  // Send the new request to the server, then go to the list
+
   async function handleSubmit(event) {
     event.preventDefault()
     setError('')

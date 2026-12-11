@@ -1,5 +1,4 @@
 'use client'
-// AdminOrganizations.js - add and list participating organizations
 import { useState, useEffect } from 'react'
 import api, { getErrorMessage } from '@/app/Axios.js'
 
@@ -10,7 +9,7 @@ function AdminOrganizations() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Load all organizations
+
   async function loadOrganizations() {
     try {
       const response = await api.get('/api/organizations')
@@ -26,7 +25,7 @@ function AdminOrganizations() {
     loadOrganizations()
   }, [])
 
-  // Add a new organization, then reload the list
+
   async function handleSubmit(event) {
     event.preventDefault()
     setError('')

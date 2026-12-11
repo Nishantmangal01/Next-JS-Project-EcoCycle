@@ -1,5 +1,5 @@
 'use client'
-// AdminLayout.js - nested routes: side links on the left, the chosen admin page in {children}
+
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import ProtectedRoute from '@/app/Components/ProtectedRoute.js'

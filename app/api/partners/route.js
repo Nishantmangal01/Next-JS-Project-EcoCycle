@@ -1,8 +1,8 @@
-// GET /api/partners
+
 import { User } from '@/models'
 import { apiHandler, sendResponse, requireLogin, requireRole } from '@/lib/helpers'
 
-// List all partner users (password hash is never sent)
+
 export const GET = apiHandler(async (req) => {
   const { user, errorResponse } = await requireLogin(req)
   if (errorResponse) return errorResponse

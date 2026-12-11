@@ -1,24 +1,24 @@
-// models.js - the 5 Mongoose models used by EcoCycle
+
 import mongoose from 'mongoose'
 
 const { Schema, model, models } = mongoose
 
-// ---------- 1. User (citizen, partner or admin) ----------
+
 const userSchema = new Schema(
   {
     username: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    password: { type: String, required: true }, // bcrypt hash, never the real password
+    password: { type: String, required: true },
     role: { type: String, enum: ['citizen', 'partner', 'admin'], required: true },
-    partnerType: { type: String, enum: ['center', 'recycler'] }, // only for partners
+    partnerType: { type: String, enum: ['center', 'recycler'] },
     organizationName: { type: String, trim: true },
     city: { type: String, trim: true },
-    approvalStatus: { type: String, enum: ['Pending', 'Approved', 'Rejected'] }, // used for partners
+    approvalStatus: { type: String, enum: ['Pending', 'Approved', 'Rejected'] },
   },
   { timestamps: true }
 )
 
-// ---------- 2. Request (a pickup request made by a citizen) ----------
+
 const requestSchema = new Schema(
   {
     citizenId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
@@ -42,7 +42,7 @@ const requestSchema = new Schema(
   { timestamps: true }
 )
 
-// ---------- 3. Organization (a participating organization, not a login user) ----------
+
 const organizationSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
@@ -52,7 +52,7 @@ const organizationSchema = new Schema(
   { timestamps: true }
 )
 
-// ---------- 4. EprRecord (links an organization to a Verified request) ----------
+
 const eprRecordSchema = new Schema(
   {
     organizationId: { type: Schema.Types.ObjectId, ref: 'Organization', required: true },

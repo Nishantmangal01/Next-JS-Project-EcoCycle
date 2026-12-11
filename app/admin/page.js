@@ -9,7 +9,7 @@ function AdminHome() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Load the counts once
+
   useEffect(() => {
     async function loadStats() {
       try {
